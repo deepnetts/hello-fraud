@@ -24,6 +24,11 @@ The starting transaction gets flagged as **fraud**. Can you change it so it pass
 
 ```java
 Tensor1D transaction = new Tensor1D(60, 3, 1, 1, 0);
+//                                  |   |  |  |  └ isCrossBorder: paid abroad (1 = yes, 0 = no)
+//                                  |   |  |  └─── isNewDevice:   unknown device (1 = yes, 0 = no)
+//                                  |   |  └────── isOnline:      paid online (1 = yes, 0 = no)
+//                                  |   └───────── hourOfDay:     0 to 23
+//                                  └───────────── amount:        in dollars
 ```
 
 | Parameter | Current value (change it) | Meaning | More likely fraud | More likely legitimate |

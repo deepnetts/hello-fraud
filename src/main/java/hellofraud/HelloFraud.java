@@ -56,7 +56,12 @@ public class HelloFraud {
         // 8. Predict
         // Run the program as it is.
         // This transaction looks suspicious...Oh, hello, Fraud!
-        Tensor1D transaction = new Tensor1D(60, 3, 1, 1, 0); // $60 · 3 AM · Online · New device · At home
+        Tensor1D transaction = new Tensor1D(60, 3, 1, 1, 0);
+        //                                  |   |  |  |  └ isCrossBorder: paid abroad (1 = yes, 0 = no)
+        //                                  |   |  |  └─── isNewDevice:   unknown device (1 = yes, 0 = no)
+        //                                  |   |  └────── isOnline:      paid online (1 = yes, 0 = no)
+        //                                  |   └───────── hourOfDay:     0 to 23
+        //                                  └───────────── amount:        in dollars
 
         // Let's take this transaction abroad (the last 0 became 1).
         // Uncomment the next line and run the program again. Does the fraud probability go up?
