@@ -4,11 +4,7 @@
 
 **Is this card payment fraud?** In this example, a small neural network learns to answer that, in one short Java file, using [Deep Netts](https://www.deepnetts.com).
 
-It learns from 1,000 example payments, tests itself on ones it has not seen, and then judges a new one:
-
-| You give it | It tells you |
-|---|---|
-| $60 · 3 AM · online · new device · not abroad | Fraud probability 0.94 → **FRAUD** |
+It learns from 1,000 example payments, tests itself on ones it has not seen, and then judges a new one by giving it a fraud probability between 0 and 1. Below 0.5, the payment is **legitimate**. From 0.5 up, it is **fraud**.
 
 > New to Deep Netts? Start with the [Getting Started guide](https://www.deepnetts.com/cookbook/getting-started/).
 >
