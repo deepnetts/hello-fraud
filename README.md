@@ -16,41 +16,34 @@ mvn compile exec:java
 
 In IntelliJ IDEA, open the `hello-fraud` folder and run the **HelloFraud** configuration (top right corner).
 
-## What you get
+## Play with it
 
-At the end of the output:
-
-```text
-Fraud probability: 0.9402956 (0 = legitimate, 1 = fraud)
-Prediction:        FRAUD
-```
-
-Just above it is the report card: `Accuracy (ACC): 0.82...` means the network was right on 82% of transactions it had never seen.
-
-## Be the fraudster
-
-You stole a card. It is 3 AM, and you try to spend $60 online from your own phone. The network catches you.
-
-**Can you get your transaction through?**
-
-Open [`HelloFraud.java`](src/main/java/hellofraud/HelloFraud.java), go to step 8 and edit the first transaction:
+The program ends by judging one transaction. Make up your own: open [`HelloFraud.java`](src/main/java/hellofraud/HelloFraud.java), change the values in step 8 and run it again.
 
 ```java
 Tensor1D transaction = new Tensor1D(60, 3, 1, 1, 0);
-//                                  |   |  |  |  └ isCrossBorder: paid abroad (1 = yes, 0 = no)
-//                                  |   |  |  └─── isNewDevice:   unknown device (1 = yes, 0 = no)
-//                                  |   |  └────── isOnline:      paid online (1 = yes, 0 = no)
-//                                  |   └───────── hourOfDay:     0 to 23
-//                                  └───────────── amount:        in dollars
 ```
 
-1. Change **one** value.
-2. Run the program again.
-3. Did the fraud probability go down? Keep going until it says `LEGITIMATE`.
+The five values, in order:
 
-Which change helped you the most? That is a clue to what the network has learned.
+| Value | Meaning | More likely fraud | More likely legitimate |
+|---|---|---|---|
+| `60` | Amount in dollars | Large amount | Small amount |
+| `3` | Hour of day (0-23) | Night (0-5) | Rest of the day |
+| `1` | Online? (1 = yes, 0 = no) | Online | In a store |
+| `1` | New device? | New device | Known device |
+| `0` | Abroad? | Abroad | At home |
 
-Step 8 also has two ready-made transactions: uncomment one and run again.
+These are tendencies: the network weighs all five together, so one large value can outweigh the rest.
+
+Not sure where to start? Try these:
+
+| Try this | Values | Fraud probability |
+|---|---|---|
+| The starting transaction | `60, 3, 1, 1, 0` | about 0.94 |
+| Same, but in the afternoon | `60, 14, 1, 1, 0` | about 0.77 |
+| At night, in a store, on a known device | `60, 3, 0, 0, 0` | about 0.21 |
+| An everyday purchase | `42.10f, 13, 0, 0, 0` | about 0.05 |
 
 ## How it works
 
