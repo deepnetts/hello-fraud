@@ -2,7 +2,9 @@
 
 ![Java 25](https://img.shields.io/badge/Java-25-orange) ![Maven 3.9+](https://img.shields.io/badge/Maven-3.9%2B-blue) ![Deep Netts Core Pro 4.0.5](https://img.shields.io/badge/Deep_Netts_Core_Pro-4.0.5-brightgreen)
 
-A minimal [Deep Netts](https://www.deepnetts.com) example: a neural network learns from 1,000 card transactions to spot fraud. For a new transaction, it returns a fraud probability from 0 to 1, where 0.5 or higher means **fraud** and anything below means **legitimate**.
+A minimal [Deep Netts](https://www.deepnetts.com) example that teaches a neural network to spot card fraud.
+
+Give it a transaction, and it returns a fraud probability from 0 to 1: **fraud** from 0.5 up, **legitimate** below.
 
 ## Run it
 
@@ -16,23 +18,21 @@ mvn compile exec:java
 
 In IntelliJ IDEA, open the `hello-fraud` folder and run the **HelloFraud** configuration (top right corner).
 
-## Play with it
+## Test your own transaction
 
-The program ends by judging one transaction. Make up your own: open [`HelloFraud.java`](src/main/java/hellofraud/HelloFraud.java), change the values in step 8 and run it again.
+Open [`HelloFraud.java`](src/main/java/hellofraud/HelloFraud.java), find this line in step 8, change the numbers and run again:
 
 ```java
 Tensor1D transaction = new Tensor1D(60, 3, 1, 1, 0);
 ```
 
-The five values, in order:
-
-| Value | Meaning | More likely fraud | More likely legitimate |
-|---|---|---|---|
-| `60` | Amount in dollars | Large amount | Small amount |
-| `3` | Hour of day (0-23) | Night (0-5) | Rest of the day |
-| `1` | Online? (1 = yes, 0 = no) | Online | In a store |
-| `1` | New device? | New device | Known device |
-| `0` | Abroad? | Abroad | At home |
+| Parameter | Current value (change it) | Meaning | More likely fraud | More likely legitimate |
+|---|---|---|---|---|
+| 1st | `60` | Amount in dollars | Large amount | Small amount |
+| 2nd | `3` | Hour of day (0-23) | Night (0-5) | Rest of the day |
+| 3rd | `1` | Online? (1 = yes, 0 = no) | Online (`1`) | In a store (`0`) |
+| 4th | `1` | New device? (1 = yes, 0 = no) | New device (`1`) | Known device (`0`) |
+| 5th | `0` | Abroad? (1 = yes, 0 = no) | Abroad (`1`) | At home (`0`) |
 
 These are tendencies: the network weighs all five together, so one large value can outweigh the rest.
 
