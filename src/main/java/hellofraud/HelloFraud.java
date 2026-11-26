@@ -58,11 +58,9 @@ public class HelloFraud {
         // This transaction looks suspicious...Oh, hello, Fraud!
         Tensor1D transaction = new Tensor1D(60, 3, 1, 1, 0); // $60 · 3 AM · Online · New device · At home
 
-
         // Let's take this transaction abroad (the last 0 became 1).
         // Uncomment the next line and run the program again. Does the fraud probability go up?
         //transaction = new Tensor1D(60, 3, 1, 1, 1); // $60 · 3 AM · Online · New device · Abroad
-
 
         // Want to say goodbye to fraud?
         // Uncomment the next line and run the program again.
