@@ -18,19 +18,7 @@ You need **JDK 25** and **Maven 3.9+**.
 
 ### 1. Install Deep Netts Core Pro (once per computer)
 
-[Download it](https://www.deepnetts.com/download/), unzip it, and open a terminal in the unzipped folder.
-
-Windows:
-
-```powershell
-.\script\ImportToLocalMaven.bat
-```
-
-macOS / Linux:
-
-```bash
-sed 's/cd libs/cd lib/' script/importToLocalMaven.sh | bash
-```
+Follow the [Getting Started guide](https://www.deepnetts.com/cookbook/getting-started/).
 
 ### 2. Get the project
 
@@ -129,9 +117,8 @@ Step 8 also has two ready-made payments: uncomment one and run again.
 Maven cannot find Deep Netts on your computer yet.
 
 1. Do [step 1 of Quick start](#1-install-deep-netts-core-pro-once-per-computer).
-2. Check that each install command ends with `BUILD SUCCESS`.
-3. [Run the program](#3-run-it) again.
-4. In IntelliJ IDEA, also click **Reload All Maven Projects** in the Maven tool window.
+2. [Run the program](#3-run-it) again.
+3. In IntelliJ IDEA, also click **Reload All Maven Projects** in the Maven tool window.
 
 </details>
 
