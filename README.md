@@ -2,38 +2,21 @@
 
 ![Java 25](https://img.shields.io/badge/Java-25-orange) ![Maven 3.9+](https://img.shields.io/badge/Maven-3.9%2B-blue) ![Deep Netts Core Pro 4.0.5](https://img.shields.io/badge/Deep_Netts_Core_Pro-4.0.5-brightgreen)
 
-**Is this card payment fraud?** In this example, a small neural network learns to answer that, in one short Java file, using [Deep Netts](https://www.deepnetts.com).
+A minimal [Deep Netts](https://www.deepnetts.com) example: a small neural network learns from 1,000 card payments, then decides whether a new one is fraud.
 
-It learns from 1,000 example payments, tests itself on ones it has not seen, and then judges a new one by giving it a fraud probability between 0 and 1. Below 0.5, the payment is **legitimate**. From 0.5 up, it is **fraud**.
+It gives each payment a fraud probability from 0 to 1. Below 0.5 means **legitimate**; 0.5 or higher means **fraud**.
 
-> New to Deep Netts? Start with the [Getting Started guide](https://www.deepnetts.com/cookbook/getting-started/).
->
-> Want every step explained? Follow the [Credit Card Fraud Detection walkthrough](https://www.deepnetts.com/cookbook/examples/classification/credit-card-fraud-detection/).
+## Run it
 
-[Quick start](#quick-start) · [Be the fraudster](#be-the-fraudster) · [How it works](#how-it-works) · [Troubleshooting](#troubleshooting) · [Next steps](#next-steps)
-
-## Quick start
-
-You need **JDK 25** and **Maven 3.9+**.
-
-### 1. Install Deep Netts Core Pro (once per computer)
-
-Follow the [Getting Started guide](https://www.deepnetts.com/cookbook/getting-started/).
-
-### 2. Get the project
+Set up Java and Deep Netts with the [Getting Started guide](https://www.deepnetts.com/cookbook/getting-started/), then:
 
 ```bash
 git clone https://github.com/deepnetts/hello-fraud.git
 cd hello-fraud
-```
-
-### 3. Run it
-
-```bash
 mvn compile exec:java
 ```
 
-Using IntelliJ IDEA? Open the `hello-fraud` folder and run the **HelloFraud** configuration (top right corner).
+In IntelliJ IDEA, open the `hello-fraud` folder and run the **HelloFraud** configuration (top right corner).
 
 ## What you get
 
@@ -95,7 +78,7 @@ Step 8 also has two ready-made payments: uncomment one and run again.
 2. Add Maven's `bin` folder to your `PATH`.
 3. Close the terminal and open a new one.
 4. Run `mvn -v`. You should see the Maven version.
-5. [Run the program](#3-run-it) again.
+5. [Run the program](#run-it) again.
 
 </details>
 
@@ -116,8 +99,8 @@ Step 8 also has two ready-made payments: uncomment one and run again.
 
 Maven cannot find Deep Netts on your computer yet.
 
-1. Do [step 1 of Quick start](#1-install-deep-netts-core-pro-once-per-computer).
-2. [Run the program](#3-run-it) again.
+1. Do the installation in the [Getting Started guide](https://www.deepnetts.com/cookbook/getting-started/).
+2. [Run the program](#run-it) again.
 3. In IntelliJ IDEA, also click **Reload All Maven Projects** in the Maven tool window.
 
 </details>
