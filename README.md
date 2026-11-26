@@ -3,6 +3,8 @@
 Train a neural network that spots card fraud, in one Java file of about 40 lines, with [Deep Netts](https://www.deepnetts.com).
 
 > New to Deep Netts? Start with the [Getting Started guide](https://www.deepnetts.com/cookbook/getting-started/).
+>
+> Want every step explained? Follow the [Credit Card Fraud Detection walkthrough](https://www.deepnetts.com/cookbook/examples/classification/credit-card-fraud-detection/).
 
 ## Run it in 3 steps
 
