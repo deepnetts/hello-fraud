@@ -2,7 +2,13 @@
 
 ![Java 25](https://img.shields.io/badge/Java-25-orange) ![Maven 3.9+](https://img.shields.io/badge/Maven-3.9%2B-blue) ![Deep Netts Core Pro 4.0.5](https://img.shields.io/badge/Deep_Netts_Core_Pro-4.0.5-brightgreen)
 
-Train a neural network that spots card fraud, in one short Java file, with [Deep Netts](https://www.deepnetts.com).
+**Is this card payment fraud?** In this example, a small neural network learns to answer that, in one short Java file, using [Deep Netts](https://www.deepnetts.com).
+
+It learns from 1,000 example payments, tests itself on ones it has not seen, and then judges a new one:
+
+| You give it | It tells you |
+|---|---|
+| $60 · 3 AM · online · new device · not abroad | Fraud probability 0.94 → **FRAUD** |
 
 > New to Deep Netts? Start with the [Getting Started guide](https://www.deepnetts.com/cookbook/getting-started/).
 >
