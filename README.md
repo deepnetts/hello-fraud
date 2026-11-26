@@ -18,9 +18,9 @@ mvn compile exec:java
 
 In IntelliJ IDEA, open the `hello-fraud` folder and run the **HelloFraud** configuration (top right corner).
 
-## Test your own transaction
+## Can You Trick the AI?
 
-Open [`HelloFraud.java`](src/main/java/hellofraud/HelloFraud.java), find this line in step 8, change the numbers and run again:
+The starting transaction gets flagged as **fraud**. Can you change it so it passes as **legitimate**? Open [`HelloFraud.java`](src/main/java/hellofraud/HelloFraud.java), find this line in step 8, change the numbers and run again:
 
 ```java
 Tensor1D transaction = new Tensor1D(60, 3, 1, 1, 0);
