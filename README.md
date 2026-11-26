@@ -2,9 +2,7 @@
 
 ![Java 25](https://img.shields.io/badge/Java-25-orange) ![Maven 3.9+](https://img.shields.io/badge/Maven-3.9%2B-blue) ![Deep Netts Core Pro 4.0.5](https://img.shields.io/badge/Deep_Netts_Core_Pro-4.0.5-brightgreen)
 
-A minimal [Deep Netts](https://www.deepnetts.com) example: a small neural network learns from 1,000 card payments, then decides whether a new one is fraud.
-
-It gives each payment a fraud probability from 0 to 1. Below 0.5 means **legitimate**; 0.5 or higher means **fraud**.
+A minimal [Deep Netts](https://www.deepnetts.com) example: a neural network learns from 1,000 card transactions to spot fraud. For a new transaction, it returns a fraud probability from 0 to 1, where 0.5 or higher means **fraud** and anything below means **legitimate**.
 
 ## Run it
 
@@ -27,15 +25,15 @@ Fraud probability: 0.9402956 (0 = legitimate, 1 = fraud)
 Prediction:        FRAUD
 ```
 
-Just above it is the report card: `Accuracy (ACC): 0.82...` means the network was right on 82% of payments it had never seen.
+Just above it is the report card: `Accuracy (ACC): 0.82...` means the network was right on 82% of transactions it had never seen.
 
 ## Be the fraudster
 
 You stole a card. It is 3 AM, and you try to spend $60 online from your own phone. The network catches you.
 
-**Can you get your payment through?**
+**Can you get your transaction through?**
 
-Open [`HelloFraud.java`](src/main/java/hellofraud/HelloFraud.java), go to step 8 and edit the first payment:
+Open [`HelloFraud.java`](src/main/java/hellofraud/HelloFraud.java), go to step 8 and edit the first transaction:
 
 ```java
 Tensor1D transaction = new Tensor1D(60, 3, 1, 1, 0);
@@ -52,20 +50,20 @@ Tensor1D transaction = new Tensor1D(60, 3, 1, 1, 0);
 
 Which change helped you the most? That is a clue to what the network has learned.
 
-Step 8 also has two ready-made payments: uncomment one and run again.
+Step 8 also has two ready-made transactions: uncomment one and run again.
 
 ## How it works
 
 | Step in the code | What it does | Learn more |
 |---|---|---|
-| 1. Load data | Reads 1,000 synthetic payments from [`creditcard-fraud.csv`](dataset/creditcard-fraud.csv) | [Loading Data](https://www.deepnetts.com/cookbook/developer-guide/loading-data/) |
+| 1. Load data | Reads 1,000 synthetic transactions from [`creditcard-fraud.csv`](dataset/creditcard-fraud.csv) | [Loading Data](https://www.deepnetts.com/cookbook/developer-guide/loading-data/) |
 | 2. Split | 80% to learn from, 20% to test on | [Preparing Data](https://www.deepnetts.com/cookbook/developer-guide/preparing-data/) |
 | 3. Scale | Puts the training inputs on a 0-1 scale | [Preparing Data](https://www.deepnetts.com/cookbook/developer-guide/preparing-data/) |
 | 4. Build | 5 inputs, 16 hidden neurons, 1 output | [Creating a Model](https://www.deepnetts.com/cookbook/developer-guide/creating-model/) |
 | 5. Train | The network learns from the training data | [Training a Model](https://www.deepnetts.com/cookbook/developer-guide/training-model/) |
-| 6. Evaluate | Tests it on payments it has never seen | [Evaluating a Model](https://www.deepnetts.com/cookbook/developer-guide/evaluating-model/) |
+| 6. Evaluate | Tests it on transactions it has never seen | [Evaluating a Model](https://www.deepnetts.com/cookbook/developer-guide/evaluating-model/) |
 | 7. Save and load | Stores the network in [`model/`](model) and reads it back | [Saving and Loading](https://www.deepnetts.com/cookbook/developer-guide/saving-loading/) |
-| 8. Predict | Scores a new payment from 0 (legitimate) to 1 (fraud) | [Making Predictions](https://www.deepnetts.com/cookbook/developer-guide/making-predictions/) |
+| 8. Predict | Scores a new transaction from 0 (legitimate) to 1 (fraud) | [Making Predictions](https://www.deepnetts.com/cookbook/developer-guide/making-predictions/) |
 
 ## Troubleshooting
 
