@@ -158,7 +158,7 @@ Nothing to fix.
 | I want to... | Go to |
 |---|---|
 | Build a larger fraud model, step by step | [Credit Card Fraud Detection walkthrough](https://www.deepnetts.com/cookbook/examples/classification/credit-card-fraud-detection/) |
+| Use fraud detection in a Spring Boot app | [Fraud detection with Spring Boot](https://www.deepnetts.com/solutions/fraud-detection/) or [contact the team](https://www.deepnetts.com/contact/) |
 | Try other problems | [More examples](https://www.deepnetts.com/cookbook/examples/) |
 | Learn machine learning | [Course](https://www.deepnetts.com/cookbook/course/) and [glossary](https://www.deepnetts.com/cookbook/glossary/) |
 | Look up a class or method | [API documentation](https://www.deepnetts.com/apidocs/index.html) |
-| Use fraud detection in production | [Fraud detection solution](https://www.deepnetts.com/solutions/fraud-detection/) or [contact the team](https://www.deepnetts.com/contact/) |
