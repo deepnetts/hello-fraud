@@ -58,28 +58,34 @@ Each payment has 5 inputs, in this order: `amount`, `hourOfDay` (0-23), `isOnlin
 ## Troubleshooting
 
 **`'mvn' is not recognized` / `mvn: command not found`**
+
 Maven is not installed or not on your `PATH`. Install [Maven 3.9+](https://maven.apache.org/install.html),
 open a new terminal and check with `mvn -v`.
 
 **`release version 25 not supported` / `invalid target release: 25`**
+
 Maven runs on an older Java. Run `mvn -v` and look at the `Java version` line: it must say 25.
 Install JDK 25 and point `JAVA_HOME` to it. In IntelliJ IDEA, also pick JDK 25 under
 **File → Project Structure → Project → SDK**.
 
 **`Could not find artifact com.deepnetts:deepnetts-core-pro:jar:4.0.5`**
+
 Deep Netts Core Pro is not in your local Maven repository yet. Do step 2 of [Run it in 3 steps](#run-it-in-3-steps),
 then run the command again. In IntelliJ IDEA, also click **Reload All Maven Projects** in the Maven tool window.
 
 **`NoClassDefFoundError: jdk/incubator/vector/Vector`**
+
 Deep Netts uses the Java Vector API, which the JVM has to switch on.
 - With Maven: run the command from this folder, so Maven picks up [`.mvn/jvm.config`](.mvn/jvm.config).
 - In IntelliJ IDEA: run the **HelloFraud** configuration in the top right corner, not the green arrow next to `main`.
 - In any other run configuration: add `--add-modules jdk.incubator.vector` to the VM options.
 
 **`FileNotFoundException` for `dataset/creditcard-fraud.csv`**
+
 The program looks for the data next to it. Run it from this folder; in your IDE, set this folder as the working directory.
 
 **Normal output that looks like an error**
+
 - `WARNING: Using incubator modules: jdk.incubator.vector`: Java reminds you that the Vector API is on. You can ignore it.
 - `TrainAccuracy:0.0` in the training log: look at `TrainError` going down instead, and at `Accuracy` after training.
 
