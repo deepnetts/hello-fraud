@@ -5,7 +5,7 @@ import deepnetts.data.DataSets;
 import deepnetts.data.MLDataItem;
 import deepnetts.data.TabularDataSet;
 import deepnetts.data.TrainTestSplit;
-import deepnetts.data.norm.MinMaxScaler;
+import deepnetts.data.norm.Standardizer;
 import deepnetts.net.FeedForwardNetwork;
 import deepnetts.net.NeuralNetwork;
 import deepnetts.net.layers.activation.ActivationType;
@@ -28,7 +28,8 @@ public class HelloFraud {
         DataSet<MLDataItem> testSet = split.getTestSet();
 
         // 3. Scale
-        MinMaxScaler scaler = DataSets.scaleToMinMax(trainingSet);
+        Standardizer scaler = new Standardizer(trainingSet);
+        scaler.apply(trainingSet);
 
         // 4. Build
         FeedForwardNetwork network = FeedForwardNetwork.builder()
@@ -40,7 +41,7 @@ public class HelloFraud {
 
         // 5. Train
         network.getTrainer()
-                .setOptimizer(OptimizerType.ADAM)
+                .setOptimizer(OptimizerType.SGD)
                 .setLearningRate(0.01f)
                 .setMaxEpochs(30);
         network.train(trainingSet);

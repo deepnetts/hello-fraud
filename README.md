@@ -45,10 +45,10 @@ Not sure where to start? Try these:
 
 | Try this | Values | Fraud probability |
 |---|---|---|
-| The starting transaction | `60, 3, 1, 1, 0` | about 0.94 |
-| Same, but in the afternoon | `60, 14, 1, 1, 0` | about 0.77 |
-| At night, in a store, on a known device | `60, 3, 0, 0, 0` | about 0.21 |
-| An everyday purchase | `42.10f, 13, 0, 0, 0` | about 0.05 |
+| The starting transaction | `60, 3, 1, 1, 0` | about 0.92 |
+| Same, but in the afternoon | `60, 14, 1, 1, 0` | about 0.88 |
+| At night, in a store, on a known device | `60, 3, 0, 0, 0` | about 0.29 |
+| An everyday purchase | `42.10f, 13, 0, 0, 0` | about 0.03 |
 
 ## How it works
 
@@ -56,7 +56,7 @@ Not sure where to start? Try these:
 |---|---|---|
 | 1. Load data | Reads 1,000 synthetic transactions from [`creditcard-fraud.csv`](dataset/creditcard-fraud.csv) | [Loading Data](https://www.deepnetts.com/cookbook/developer-guide/loading-data/) |
 | 2. Split | 80% to learn from, 20% to test on | [Preparing Data](https://www.deepnetts.com/cookbook/developer-guide/preparing-data/) |
-| 3. Scale | Puts the training inputs on a 0-1 scale | [Preparing Data](https://www.deepnetts.com/cookbook/developer-guide/preparing-data/) |
+| 3. Scale | Standardizes the training inputs, so they are on a similar scale | [Preparing Data](https://www.deepnetts.com/cookbook/developer-guide/preparing-data/) |
 | 4. Build | 5 inputs, 16 hidden neurons, 1 output | [Creating a Model](https://www.deepnetts.com/cookbook/developer-guide/creating-model/) |
 | 5. Train | The network learns from the training data | [Training a Model](https://www.deepnetts.com/cookbook/developer-guide/training-model/) |
 | 6. Evaluate | Tests it on transactions it has never seen | [Evaluating a Model](https://www.deepnetts.com/cookbook/developer-guide/evaluating-model/) |
