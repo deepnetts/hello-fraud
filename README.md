@@ -123,12 +123,9 @@ The program was started from the wrong folder, so it cannot find the data.
 </details>
 
 <details>
-<summary><b><code>WARNING: Using incubator modules</code> or <code>TrainAccuracy:0.0</code></b></summary>
+<summary><b><code>WARNING: Using incubator modules</code></b></summary>
 
-Nothing to fix.
-
-- The warning only says that Java's Vector API is switched on.
-- During training, follow `TrainError` as it goes down. For accuracy, read `Accuracy (ACC)` after training.
+Nothing to fix. The warning only says that Java's Vector API is switched on.
 
 </details>
 
